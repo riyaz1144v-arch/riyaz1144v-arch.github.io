@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of SK Riyaz Rahaman, a B.Tech Computer Science and Engineering student at REVA University.">
+  <title>SK Riyaz Rahaman | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121d30;
+      --panel-soft: #17263d;
+      --text: #edf4ff;
+      --muted: #a9b8cc;
+      --accent: #43c6f5;
+      --accent-2: #7c9cff;
+      --line: rgba(169, 184, 204, .18);
+      --shadow: 0 18px 50px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 8%, rgba(67,198,245,.13), transparent 26rem),
+        radial-gradient(circle at 8% 35%, rgba(124,156,255,.10), transparent 25rem),
+        var(--bg);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11,18,32,.86);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: .03em; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .93rem;
+      white-space: nowrap;
+      transition: color .2s ease;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--accent); }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+    .hero { padding: 105px 0 85px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 1.06; letter-spacing: -.055em; margin: 18px 0; }
+    h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.12rem; max-width: 680px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 18px; border-radius: 10px; font-weight: 750;
+      text-decoration: none; border: 1px solid var(--line); transition: transform .2s, background .2s, border-color .2s;
+    }
+    .button:hover { transform: translateY(-3px); }
+    .button.primary { color: #07111f; background: var(--accent); border-color: var(--accent); }
+    .button.secondary { color: var(--text); background: rgba(255,255,255,.03); }
+    section { padding: 65px 0; scroll-margin-top: 85px; }
+    .section-heading { margin-bottom: 28px; }
+    .section-heading .eyebrow { margin-bottom: 5px; display: block; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0; letter-spacing: -.035em; }
+    .section-intro { color: var(--muted); max-width: 720px; margin-top: 10px; }
+    .about-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 22px; }
+    .panel, .project-card, .skill-card {
+      background: linear-gradient(145deg, rgba(23,38,61,.94), rgba(18,29,48,.94));
+      border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+    }
+    .panel { padding: 26px; }
+    .panel p { color: var(--muted); margin-top: 0; }
+    .fact { padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .fact:last-child { border-bottom: 0; }
+    .fact strong { display: block; color: var(--text); }
+    .fact span { color: var(--muted); font-size: .94rem; }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 20px;
+    }
+    .project-card {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 310px;
+      transition: transform .2s, border-color .2s;
+    }
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(67,198,245,.55); }
+    .project-number { color: var(--accent); font-weight: 800; font-size: .83rem; letter-spacing: .12em; }
+    .project-card h3 { margin: 8px 0; font-size: 1.28rem; }
+    .project-card p { color: var(--muted); margin: 0 0 22px; }
+    .project-card .button {
+      margin-top: auto;
+      align-self: flex-start;
+      min-height: 46px;
+      background: rgba(67,198,245,.12);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-weight: 800;
+    }
+    .project-card .button:hover {
+      background: var(--accent);
+      color: #07111f;
+    }
+    .skills { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill { padding: 10px 15px; border: 1px solid var(--line); border-radius: 999px; background: rgba(23,38,61,.75); color: #dceaff; font-weight: 650; }
+    .goal { border-left: 3px solid var(--accent); padding: 4px 0 4px 22px; color: var(--muted); max-width: 800px; }
+    .contact-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .contact-links .button {
+      min-width: 125px;
+      min-height: 46px;
+      font-weight: 800;
+      text-align: center;
+    }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 25px 0; text-align: center; font-size: .9rem; }
+    @media (max-width: 760px) {
+      .nav {
+        padding: 13px 0;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 8px;
+      }
+      nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        gap: 18px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 5px 2px 10px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: var(--accent-2) transparent;
+      }
+      nav a { flex: 0 0 auto; }
+      .hero { padding: 75px 0 60px; }
+      .about-grid, .projects { grid-template-columns: 1fr; }
+      .project-card { min-height: 0; }
+      .contact-panel { align-items: flex-start; }
+      .contact-links { width: 100%; }
+      .contact-links .button { flex: 1 1 125px; }
+      section { padding: 48px 0; }
+    }
+    @media (max-width: 380px) {
+      .container { width: min(100% - 28px, 1100px); }
+      .project-card, .panel { padding: 21px; }
+      .contact-links .button { flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">RIYAZ<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#goals">Goals</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="eyebrow">B.Tech CSE Student · REVA University</div>
+        <h1>Hi, I'm <span>SK Riyaz Rahaman.</span></h1>
+        <p>I'm a computer science student exploring programming, software development, and problem-solving. I enjoy learning by building projects, practising coding challenges, and sharing my progress.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore my projects</a>
+          <a class="button secondary" href="https://github.com/riyaz1144v-arch" target="_blank" rel="noopener noreferrer">Visit GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">A little about me</span>
+          <h2>Learning, building, and improving.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I'm currently in my second year, third semester of B.Tech Computer Science and Engineering at REVA University. My learning journey has introduced me to C programming, Python, web technologies, databases, and development tools.</p>
+            <p>I like turning concepts into practical work: setting up a programming environment, collaborating through version-control tools, and solving programming challenges. I'm working steadily to strengthen my fundamentals and grow as a developer.</p>
+          </div>
+          <div class="panel">
+            <div class="fact"><strong>Education</strong><span>B.Tech, Computer Science and Engineering</span></div>
+            <div class="fact"><strong>Current study</strong><span>2nd Year · 3rd Semester</span></div>
+            <div class="fact"><strong>University</strong><span>REVA University</span></div>
+            <div class="fact"><strong>Interests</strong><span>Programming · Problem-solving · Software development</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Selected coursework</span>
+          <h2>Projects & learning activities</h2>
+          <p class="section-intro">A few practical activities that helped me build programming, collaboration, and problem-solving skills.</p>
+        </div>
+        <div class="projects">
+          <article class="project-card">
+            <div class="project-number">PROJECT 01</div>
+            <h3>Hello World – C Programming</h3>
+            <p>As part of my Engineering Portfolio repository, I configured Visual Studio Code with the C/C++ extension and GCC, then wrote, compiled, and ran a Hello World program. This work helped me understand the basic C development workflow and organize my coursework on GitHub.</p>
+            <a class="button secondary" href="https://github.com/riyaz1144v-arch/engineering-portfolio" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+          </article>
+          <article class="project-card">
+            <div class="project-number">PROJECT 02</div>
+            <h3>GitLens & Live Share – Pair Programming</h3>
+            <p>Within my Engineering Portfolio repository, I explored GitLens commit history and blame annotations and used GitHub Live Share during a paired programming session. We worked on a <code>greet()</code> function, committed the collaboration work, and documented the session in the README collaboration log.</p>
+            <a class="button secondary" href="https://github.com/riyaz1144v-arch/engineering-portfolio" target="_blank" rel="noopener noreferrer">View portfolio repository ↗</a>
+          </article>
+          <article class="project-card">
+            <div class="project-number">PROJECT 03</div>
+            <h3>LeetCode Solutions in C</h3>
+            <p>Created a repository for C solutions and documented problem-solving progress. Practice included Two Sum and Reverse String, along with notes and test results.</p>
+            <a class="button secondary" href="https://github.com/riyaz1144v-arch/leetcode-solutions" target="_blank" rel="noopener noreferrer">View LeetCode repository ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Tools of my learning journey</span>
+          <h2>Technical skills</h2>
+          <p class="section-intro">Technologies and tools I have studied or used in coursework and personal practice.</p>
+        </div>
+        <div class="skills">
+          <span class="skill">C Programming</span><span class="skill">Python</span>
+          <span class="skill">HTML</span><span class="skill">CSS</span>
+          <span class="skill">JavaScript</span><span class="skill">SQL</span>
+          <span class="skill">Git</span><span class="skill">GitHub</span>
+          <span class="skill">Visual Studio Code</span><span class="skill">GitLens</span>
+          <span class="skill">GitHub Live Share</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Looking ahead</span>
+          <h2>My learning goal</h2>
+        </div>
+        <p class="goal">My goal is to become a skilled software engineer. I plan to strengthen my programming fundamentals, keep improving my problem-solving abilities, build useful projects, and seek opportunities to learn from experienced developers through practical experience and internships.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="panel contact-panel">
+          <div>
+            <span class="eyebrow">Let's connect</span>
+            <h2>Find me online</h2>
+            <p class="section-intro">Explore my work or connect with me through my professional profiles.</p>
+          </div>
+          <div class="contact-links">
+            <a class="button primary" href="https://github.com/riyaz1144v-arch" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="button secondary" href="https://www.linkedin.com/in/riyaz-cse01" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 SK Riyaz Rahaman · Personal Developer Portfolio</div>
+  </footer>
+</body>
+</html>
